@@ -81,26 +81,11 @@ export default function Hero() {
           <span className="text-[var(--accent)]">.</span>
         </h1>
 
-        {/* Current role */}
-
-        <div
-          className="
-            mt-5 inline-flex flex-wrap
-            items-center gap-2 rounded-full
-            bg-lavender/50 px-4 py-2
-            text-sm font-medium text-plum
-            dark:bg-plum/50 dark:text-lavender
-          "
-        >
-          <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-          Incoming SWE Intern @ Visa
-        </div>
-
         {/* Introduction */}
 
         <p
           className="
-            mt-5 max-w-lg text-base
+            mt-6 max-w-lg text-base
             leading-relaxed text-[var(--muted)]
             sm:text-lg
           "
@@ -180,8 +165,6 @@ export default function Hero() {
         transition={{ duration: 0.7, delay: reduceMotion ? 0 : 0.2 }}
         className="relative mx-auto mt-6 w-full max-w-[360px] lg:mt-0"
       >
-        {/* Handwritten annotation */}
-
         {/* Handwritten annotation */}
 
         <div

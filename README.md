@@ -7,6 +7,10 @@ along the way.
 Built with a scrapbook-inspired aesthetic, soft pastel colours,
 handwritten typography, and subtle animations.
 
+## Live Website
+
+🌐 [sejalthakur.vercel.app](https://sejalthakur.vercel.app/)
+
 ## Preview
 
 ![Portfolio Preview](./public/og-image.png)
@@ -25,16 +29,16 @@ handwritten typography, and subtle animations.
 
 ## Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| React | Frontend framework |
-| TypeScript | Type-safe development |
-| Vite | Build tool |
-| Tailwind CSS | Styling |
-| Motion | Animations |
-| React Router | Client-side routing |
-| Lucide React | Icons |
-| React Icons | Social media icons |
+| Technology   | Purpose               |
+| ------------ | --------------------- |
+| React        | Frontend framework    |
+| TypeScript   | Type-safe development |
+| Vite         | Build tool            |
+| Tailwind CSS | Styling               |
+| Motion       | Animations            |
+| React Router | Client-side routing   |
+| Lucide React | Icons                 |
+| React Icons  | Social media icons    |
 
 ## Pages
 
