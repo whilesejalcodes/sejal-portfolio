@@ -1,0 +1,334 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================
+   DESIGN SYSTEM
+======================================== */
+
+@theme {
+  --font-heading: "Fraunces", serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-handwritten: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-cream: #faf8f3;
+  --color-lavender: #dcd3f5;
+  --color-rose: #ebc5ce;
+  --color-plum: #59446e;
+  --color-charcoal: #29272d;
+  --color-sage: #dce7d7;
+}
+
+/* Light mode */
+
+:root {
+  --background: #faf8f3;
+  --surface: #ffffff;
+  --foreground: #29272d;
+  --muted: #6f6975;
+  --accent: #59446e;
+  --border: #e8e2eb;
+  --hero-background: #dcd3f5;
+
+  color-scheme: light;
+}
+
+/* Dark mode */
+
+.dark {
+  --background: #1d1923;
+  --surface: #292330;
+  --foreground: #f5effa;
+  --muted: #bcb2c6;
+  --accent: #c9b5ed;
+  --border: #3c3446;
+  --hero-background: #40334f;
+
+  color-scheme: dark;
+}
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  overscroll-behavior: none;
+
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "DM Sans", sans-serif;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #dcd3f5;
+  color: #29272d;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   SNAPSHOTS GALLERY
+======================================== */
+
+.snapshots-gallery {
+  column-count: 4;
+  column-gap: 30px;
+  padding: 10px 8px 0;
+}
+
+/* Polaroid photograph */
+
+.snapshot-card {
+  display: inline-block;
+  width: 100%;
+  padding: 9px 9px 30px;
+  margin-bottom: 28px;
+
+  background: #faf8f3;
+  border: 1px solid #e7e3db;
+  border-radius: 2px;
+
+  box-shadow: 2px 5px 12px rgba(0, 0, 0, 0.12);
+
+  cursor: pointer;
+  break-inside: avoid;
+  position: relative;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.snapshot-card:hover,
+.snapshot-card:focus-visible {
+  transform: rotate(0deg) scale(1.045) !important;
+  box-shadow: 4px 10px 24px rgba(0, 0, 0, 0.18);
+  z-index: 2;
+}
+
+.snapshot-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Scrapbook tape */
+
+.snapshot-card::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+
+  width: 65px;
+  height: 21px;
+
+  background: rgba(215, 199, 161, 0.65);
+  transform: translateX(-50%) rotate(-4deg);
+  pointer-events: none;
+}
+
+.snapshot-card:nth-child(3n)::before {
+  background: rgba(188, 203, 178, 0.7);
+  transform: translateX(-50%) rotate(5deg);
+}
+
+.snapshot-card:nth-child(4n)::before {
+  background: rgba(225, 185, 188, 0.65);
+}
+
+/* Dark mode photograph shadows */
+
+.dark .snapshot-card {
+  box-shadow: 2px 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.dark .snapshot-card:hover {
+  box-shadow: 4px 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* ========================================
+   PHOTO LIGHTBOX
+======================================== */
+
+.snapshot-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(12, 12, 12, 0.93);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+}
+
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-content img {
+  display: block;
+  max-width: 85vw;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.lightbox-counter {
+  color: #ffffff;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 18px;
+  opacity: 0.7;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+  z-index: 1;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  opacity: 1;
+}
+
+.lightbox-close {
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+}
+
+.lightbox-prev {
+  left: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 50px;
+}
+
+.lightbox-next {
+  right: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 50px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1024px) {
+  .snapshots-gallery {
+    column-count: 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .snapshots-gallery {
+    column-count: 2;
+    column-gap: 22px;
+  }
+
+  .snapshot-card {
+    padding: 7px 7px 22px;
+    margin-bottom: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .snapshots-gallery {
+    column-gap: 16px;
+  }
+
+  .snapshot-card {
+    padding: 5px 5px 18px;
+    margin-bottom: 22px;
+  }
+
+  .snapshot-card::before {
+    width: 40px;
+    height: 15px;
+    top: -7px;
+  }
+
+  .lightbox-prev {
+    left: 5px;
+    font-size: 35px;
+  }
+
+  .lightbox-next {
+    right: 5px;
+    font-size: 35px;
+  }
+
+  .lightbox-content img {
+    max-width: 82vw;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .snapshot-card {
+    transition: none;
+  }
+}
