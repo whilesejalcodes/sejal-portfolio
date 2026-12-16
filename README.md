@@ -1,32 +1,96 @@
-# React + TypeScript + Vite
+# Sejal Thakur — Personal Portfolio 🌷
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A little corner of the internet where I share my projects,
+experiences, engineering journey, and the little moments
+along the way.
 
-Currently, two official plugins are available:
+Built with a scrapbook-inspired aesthetic, soft pastel colours,
+handwritten typography, and subtle animations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Preview
 
-## React Compiler
+![Portfolio Preview](./public/og-image.png)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the Oxlint configuration
+- Responsive design across desktop, tablet, and mobile
+- Light and dark themes with persistent preferences
+- Smooth animations and page transitions
+- Project showcase with GitHub repositories and live demos
+- Interactive experience and achievement timeline
+- Masonry photo gallery with an interactive lightbox
+- Optimised WebP images and lazy loading
+- Accessible navigation and reduced-motion support
+- SEO and social sharing metadata
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Tech Stack
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+| Technology | Purpose |
+|---|---|
+| React | Frontend framework |
+| TypeScript | Type-safe development |
+| Vite | Build tool |
+| Tailwind CSS | Styling |
+| Motion | Animations |
+| React Router | Client-side routing |
+| Lucide React | Icons |
+| React Icons | Social media icons |
+
+## Pages
+
+- **Home** — A little introduction to who I am.
+- **About** — My background, interests, and technical skills.
+- **Projects** — Things I've built and problems I've explored.
+- **Journey** — Experiences, achievements, and milestones.
+- **Snapshots** — Little moments worth remembering.
+- **Contact** — Ways to get in touch with me.
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/whilesejalcodes/sejal-portfolio.git
+cd sejal-portfolio
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+Run lint checks:
+
+```bash
+npm run lint
+```
+
+## Connect with Me
+
+- [LinkedIn](https://www.linkedin.com/in/sejalthakur24/)
+- [GitHub](https://github.com/whilesejalcodes)
+- [X](https://x.com/sejnotfound)
+- [Medium](https://medium.com/@sejal.thakur0124)
+
+---
+
+Designed and developed with love by Sejal Thakur. 💜
