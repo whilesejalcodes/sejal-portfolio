@@ -3,6 +3,7 @@ import { Routes, Route, Link } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+import SEO from "./components/SEO";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -34,6 +35,8 @@ function PlaceholderPage({ title }: { title: string }) {
 export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
+      <SEO />
+
       <ScrollToTop />
 
       <Navbar />
