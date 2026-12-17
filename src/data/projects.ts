@@ -30,7 +30,7 @@ export const projects: Project[] = [
     image: "images/projects/adaptive-ai.webp",
     accent: "#DCD3F5",
     github: "https://github.com/whilesejalcodes/adaptive-ai",
-    demo: "https://adaptive-ai-adaptive-ai-agent-sc67-3ilg5wvpx.vercel.app/",
+    demo: "https://adaptive-ai-adaptive-ai-agent-sc67-mocha.vercel.app",
   },
 
   {
